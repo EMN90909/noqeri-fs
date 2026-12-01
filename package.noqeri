@@ -1,6 +1,6 @@
 package {
-    name: "noqeri/fs"
-    version: "1.0.0"
+    name: "noqeri/inode"
+    version: "1.1.0"
     edition: "2026"
     entry: "src/fs.noqeri"
     profile: "library"
@@ -9,5 +9,5 @@ package {
 }
 
 dependencies {
-    std_io: "noqeri/std-io@1.0.0"
+    std_io: "noqeri/stdio@1.1.0"
 }
