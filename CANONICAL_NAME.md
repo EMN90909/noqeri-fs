@@ -1,4 +1,4 @@
-# Inode
+# noqeri-fs
 
 Canonical Noqeri ecosystem package for **Filesystem operations**.
 

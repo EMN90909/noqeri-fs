@@ -236,7 +236,7 @@ export function fsFileSize(vol: *FsVolume, path: []u8): isize {
 
 export function fsListCount(vol: *FsVolume): usize { return vol.count }
 
-// Inode is the canonical package name; fs* remains source-compatible.
+// noqeri-fs is the canonical package name; fs* remains source-compatible.
 export function inodeSafePath(path: []u8): bool { return fsSafeRelativePath(path) }
 export function inodeWrite(vol: *FsVolume, path: []u8, data: []u8): bool { return fsWriteBytes(vol, path, data) }
 export function inodeRead(vol: *FsVolume, path: []u8, dst: []u8, outLen: *usize): bool { return fsReadBytes(vol, path, dst, outLen) }
