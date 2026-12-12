@@ -1,0 +1,14 @@
+// SPDX-License-Identifier: Apache-2.0
+import "../src/host.noqeri"
+function require(ok: bool): void { if !ok { print("NOQERI_TEST_FAILURE") } }
+// Run only inside a disposable CI working directory.
+require(fsHostIsDirectory("."))
+require(fsHostExists("."))
+require(fsHostIsFile("package.noqeri"))
+require(fsHostFileSize("package.noqeri") > 0 as isize)
+require(!fsHostExists(".noqeri-host-qualification-directory"))
+require(fsHostCreateDirectory(".noqeri-host-qualification-directory") == 0 as isize)
+require(fsHostIsDirectory(".noqeri-host-qualification-directory"))
+require(fsHostRemove(".noqeri-host-qualification-directory") == 0 as isize)
+require(!fsHostExists(".noqeri-host-qualification-directory"))
+print("host tests: OK")
