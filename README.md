@@ -18,3 +18,6 @@ noqeri test tests
 
 The canonical distribution archive is a deterministic `.ndl` tar.gz containing this manifest, source, docs, and tests.
 
+## Host filesystem
+
+Import `src/host.noqeri` for real OS-backed directory, file metadata, rename and copy operations. This module uses the Noqeri runtime ABI and is distinct from the in-memory volume API. It does not provide a security sandbox; callers must enforce trusted paths and symlink policy. Test it only inside a disposable working directory with `tests/host_smoke.noqeri`.
