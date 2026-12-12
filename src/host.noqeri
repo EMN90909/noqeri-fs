@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: Apache-2.0
+module noqeri.fs.host
+
+// OS filesystem operations use the Noqeri runtime ABI. These are not a sandbox;
+// callers must supply trusted paths and enforce their own directory policy.
+extern function fsExists(path: string): bool
+extern function fsIsDirectory(path: string): bool
+extern function fsIsFile(path: string): bool
+extern function fsCreateDirectory(path: string): isize
+extern function fsCreateDirectories(path: string): isize
+extern function fsRemove(path: string): isize
+extern function fsRename(from: string, to: string): isize
+extern function fsCopyFile(from: string, to: string, overwrite: bool): isize
+extern function fsFileSize(path: string): isize
+extern function fsModifiedMillis(path: string): i64
+
+export function fsHostExists(path: string): bool { return fsExists(path) }
+export function fsHostIsDirectory(path: string): bool { return fsIsDirectory(path) }
+export function fsHostIsFile(path: string): bool { return fsIsFile(path) }
+export function fsHostCreateDirectory(path: string): isize { return fsCreateDirectory(path) }
+export function fsHostCreateDirectories(path: string): isize { return fsCreateDirectories(path) }
+export function fsHostRemove(path: string): isize { return fsRemove(path) }
+export function fsHostRename(from: string, to: string): isize { return fsRename(from, to) }
+export function fsHostCopyFile(from: string, to: string): isize { return fsCopyFile(from, to, false) }
+export function fsHostFileSize(path: string): isize { return fsFileSize(path) }
+export function fsHostModifiedMillis(path: string): i64 { return fsModifiedMillis(path) }
